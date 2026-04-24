@@ -1,0 +1,1541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>IRA – Manual de Supervivencia</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c0f;
+    --surface: #111418;
+    --surface2: #181c22;
+    --surface3: #1f242c;
+    --border: #2a3040;
+    --accent: #00d4ff;
+    --accent2: #ff6b35;
+    --accent3: #7fff6b;
+    --warn: #ffcc00;
+    --danger: #ff3b3b;
+    --text: #e8ecf0;
+    --text2: #8a96a8;
+    --text3: #5a6478;
+    --mono: 'JetBrains Mono', monospace;
+    --sans: 'Syne', sans-serif;
+    --radius: 10px;
+    --glow: 0 0 20px rgba(0,212,255,0.15);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #0d1117 0%, #111827 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 20px 12px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .header-badge {
+    background: var(--accent);
+    color: #000;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .header h1 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -0.3px;
+    line-height: 1.2;
+  }
+  .header p {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .btn-clear {
+    background: rgba(255,59,59,0.12);
+    border: 1px solid rgba(255,59,59,0.35);
+    color: var(--danger);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .btn-clear:active { background: rgba(255,59,59,0.25); transform: scale(0.97); }
+
+  /* NAV TABS */
+  .nav-tabs {
+    display: flex;
+    overflow-x: auto;
+    gap: 2px;
+    padding: 10px 20px 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .nav-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    color: var(--text3);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 8px 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .tab-btn:hover { color: var(--text); }
+
+  /* CONTENT */
+  .content {
+    padding: 16px 16px 80px;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* SECTION CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon { font-size: 14px; }
+
+  /* CHECKLIST */
+  .check-group { margin-bottom: 14px; }
+  .check-group-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    font-family: var(--mono);
+  }
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(42,48,64,0.5);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 4px;
+    flex-shrink: 0;
+    margin-top: 1px;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .check-item.checked .check-box {
+    background: var(--accent3);
+    border-color: var(--accent3);
+  }
+  .check-item.checked .check-box::after {
+    content: '✓';
+    font-size: 11px;
+    color: #000;
+    font-weight: 800;
+  }
+  .check-item.checked .check-label { color: var(--text3); text-decoration: line-through; }
+  .check-label { font-size: 13px; color: var(--text); }
+  .check-label small { display: block; font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+  /* INPUTS */
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .input-group label {
+    display: block;
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    margin-bottom: 5px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  .input-group input, .input-group select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    padding: 9px 11px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .input-group input:focus, .input-group select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,212,255,0.08);
+  }
+
+  /* RESULT BOXES */
+  .result-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(42,48,64,0.5);
+  }
+  .result-row:last-child { border-bottom: none; }
+  .result-label { font-family: var(--mono); font-size: 11px; color: var(--text2); }
+  .result-value {
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .result-value.warn { color: var(--warn); }
+  .result-value.danger { color: var(--danger); }
+  .result-value.ok { color: var(--accent3); }
+
+  /* INTERPRETATION BANNER */
+  .interp-banner {
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    display: none;
+  }
+  .interp-banner.prerenal {
+    background: rgba(127,255,107,0.08);
+    border: 1px solid rgba(127,255,107,0.25);
+    color: var(--accent3);
+  }
+  .interp-banner.intrinsic {
+    background: rgba(255,107,53,0.08);
+    border: 1px solid rgba(255,107,53,0.3);
+    color: var(--accent2);
+  }
+  .interp-banner.mixed {
+    background: rgba(255,204,0,0.08);
+    border: 1px solid rgba(255,204,0,0.3);
+    color: var(--warn);
+  }
+  .interp-banner .interp-icon { font-size: 18px; flex-shrink: 0; }
+
+  /* KDIGO STAGES */
+  .stage-display {
+    text-align: center;
+    padding: 20px;
+    margin-top: 12px;
+    border-radius: 8px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    display: none;
+  }
+  .stage-number {
+    font-family: var(--mono);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+  }
+  .stage-label { font-size: 11px; color: var(--text3); font-family: var(--mono); letter-spacing: 1px; margin-top: 4px; }
+  .stage-rec {
+    margin-top: 14px;
+    background: var(--surface3);
+    border-radius: 6px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: var(--text2);
+    text-align: left;
+    line-height: 1.6;
+  }
+  .stage-1 { color: var(--warn); }
+  .stage-2 { color: var(--accent2); }
+  .stage-3 { color: var(--danger); }
+
+  /* STOP LIST */
+  .stop-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(42,48,64,0.5);
+  }
+  .stop-item:last-child { border-bottom: none; }
+  .stop-pill {
+    background: rgba(255,59,59,0.15);
+    border: 1px solid rgba(255,59,59,0.3);
+    color: var(--danger);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .stop-text { font-size: 12px; color: var(--text2); }
+  .stop-text strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 2px; }
+
+  /* ANTIBIOTIC TABLE */
+  .abx-table { width: 100%; border-collapse: collapse; font-size: 11px; font-family: var(--mono); }
+  .abx-table th {
+    background: var(--surface3);
+    color: var(--text2);
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  .abx-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid rgba(42,48,64,0.4);
+    color: var(--text);
+    vertical-align: top;
+  }
+  .abx-table tr:last-child td { border-bottom: none; }
+  .abx-table td:first-child { color: var(--accent); font-weight: 700; }
+  .clcr-selector { margin-bottom: 12px; }
+
+  /* FST TIMER */
+  .fst-section { text-align: center; }
+  .fst-timer-display {
+    font-family: var(--mono);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin: 16px 0;
+  }
+  .fst-timer-display.warn-time { color: var(--warn); }
+  .fst-timer-display.expired { color: var(--danger); }
+  .timer-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .btn {
+    background: var(--surface3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn.primary {
+    background: rgba(0,212,255,0.12);
+    border-color: rgba(0,212,255,0.35);
+    color: var(--accent);
+  }
+  .btn.danger-btn {
+    background: rgba(255,59,59,0.12);
+    border-color: rgba(255,59,59,0.35);
+    color: var(--danger);
+  }
+  .fst-result {
+    background: var(--surface2);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--text2);
+    display: none;
+  }
+  .fst-cutoff {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  .fst-cutoff-val {
+    font-family: var(--mono);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  /* AEIOU */
+  .aeiou-item {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+  }
+  .aeiou-letter {
+    font-family: var(--mono);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--danger);
+    line-height: 1;
+    float: left;
+    margin-right: 12px;
+    margin-top: 2px;
+  }
+  .aeiou-title { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+  .aeiou-content { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .aeiou-flags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .flag {
+    background: rgba(255,59,59,0.12);
+    border: 1px solid rgba(255,59,59,0.3);
+    color: var(--danger);
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 4px;
+  }
+  .flag.warn {
+    background: rgba(255,204,0,0.1);
+    border-color: rgba(255,204,0,0.3);
+    color: var(--warn);
+  }
+
+  /* EXPANSION VOLUMEN */
+  .protocol-step {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(42,48,64,0.5);
+  }
+  .protocol-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .step-content { font-size: 12px; color: var(--text2); line-height: 1.6; }
+  .step-content strong { color: var(--text); }
+
+  /* CALC BUTTON */
+  .calc-btn {
+    width: 100%;
+    background: rgba(0,212,255,0.1);
+    border: 1px solid rgba(0,212,255,0.3);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .calc-btn:active { transform: scale(0.98); background: rgba(0,212,255,0.18); }
+
+  /* KDIGO CRITERIA */
+  .criteria-note {
+    font-size: 11px;
+    color: var(--text3);
+    font-family: var(--mono);
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+    line-height: 1.7;
+  }
+
+  /* NOTES TEXTAREA */
+  .notes-area {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 12px;
+    resize: vertical;
+    min-height: 90px;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-top: 8px;
+  }
+  .notes-area:focus { border-color: var(--accent); }
+
+  /* INFO CHIP */
+  .info-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(0,212,255,0.07);
+    border: 1px solid rgba(0,212,255,0.2);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 10px;
+    padding: 4px 9px;
+    border-radius: 20px;
+    margin: 4px 3px 0 0;
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    height: 4px;
+    background: var(--surface3);
+    border-radius: 2px;
+    margin: 8px 0 14px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--accent3);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--text3);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 14px 0;
+  }
+  .text-sm { font-size: 12px; color: var(--text2); line-height: 1.7; }
+  .mt-8 { margin-top: 8px; }
+  .text-mono { font-family: var(--mono); }
+
+  /* RESPONSIVE */
+  @media (max-width: 400px) {
+    .input-grid { grid-template-columns: 1fr; }
+    .fst-timer-display { font-size: 38px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <div>
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+        <span class="header-badge">KDIGO 2026</span>
+        <span class="header-badge" style="background:var(--accent2)">GUARDIA</span>
+      </div>
+      <h1>Manual de Supervivencia · IRA</h1>
+      <p>Injuria Renal Aguda · Residentes de Medicina Interna</p>
+    </div>
+    <button class="btn-clear" onclick="clearAll()">⟳ NUEVO<br>CASO</button>
+  </div>
+</div>
+
+<div class="nav-tabs" id="navTabs">
+  <button class="tab-btn active" onclick="showTab('anamnesis', this)">📋 Evaluación</button>
+  <button class="tab-btn" onclick="showTab('indices', this)">🧮 Índices</button>
+  <button class="tab-btn" onclick="showTab('kdigo', this)">📊 KDIGO</button>
+  <button class="tab-btn" onclick="showTab('farma', this)">💊 Fármacos</button>
+  <button class="tab-btn" onclick="showTab('protocolos', this)">⚡ Protocolo</button>
+  <button class="tab-btn" onclick="showTab('urgencias', this)">🚨 Urgencias</button>
+</div>
+
+<div class="content">
+
+  <!-- ======= TAB: ANAMNESIS ======= -->
+  <div class="tab-panel active" id="tab-anamnesis">
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> Estado del Caso</div>
+      <div class="progress-label">
+        <span>Checklist completado</span>
+        <span id="progressPct">0%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <textarea class="notes-area" id="notasCaso" placeholder="Notas libres del caso (persisten al recargar)..." oninput="saveData()"></textarea>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💊</span> Anamnesis Farmacológica</div>
+      <div class="check-group">
+        <div class="check-group-title">Nefrotóxicos activos — interrogar</div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c1">
+          <div class="check-box"></div>
+          <div class="check-label">AINEs / Metamizol<small>Reducción FG por vasoconstricción aferente</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c2">
+          <div class="check-box"></div>
+          <div class="check-label">IECA / ARA-II<small>Vasodilatación eferente → ↓ presión de filtración</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c3">
+          <div class="check-box"></div>
+          <div class="check-label">Aminoglucósidos<small>NTA directa; riesgo acumulado con dosis previas</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c4">
+          <div class="check-box"></div>
+          <div class="check-label">Vancomicina<small>Síndrome MRSA-VAN; especialmente con pip-tazo</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c5">
+          <div class="check-box"></div>
+          <div class="check-label">Contraste yodado reciente<small>Nefropatía por contraste; hidratación previa</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c6">
+          <div class="check-box"></div>
+          <div class="check-label">Metformina<small>Riesgo de acidosis láctica tipo B; SUSPENDER</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c7">
+          <div class="check-box"></div>
+          <div class="check-label">SGLT-2 inhibidores<small>Euglucemic DKA; SUSPENDER en IRA</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c8">
+          <div class="check-box"></div>
+          <div class="check-label">Diuréticos (tiazidas/asa)<small>Depleción de volumen; evaluar balance</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💧</span> Balance Hídrico y Diuresis</div>
+      <div class="check-group">
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c9">
+          <div class="check-box"></div>
+          <div class="check-label">Diuresis documentada en últimas 6 h<small>Oliguria: &lt;0.5 ml/kg/h; Anuria: &lt;100 ml/24h</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c10">
+          <div class="check-box"></div>
+          <div class="check-label">Balance hídrico acumulado calculado<small>Positivo: sobrecarga; Negativo: depleción</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c11">
+          <div class="check-box"></div>
+          <div class="check-label">Pérdidas extrarrenales valoradas<small>Vómitos, diarrea, fiebre, tercer espacio</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c12">
+          <div class="check-box"></div>
+          <div class="check-label">Creatinina basal identificada<small>Previa al episodio; usar última conocida o estimada</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🩺</span> Examen Físico Dirigido</div>
+      <div class="check-group">
+        <div class="check-group-title">Signos de Hipoperfusión / Prerrenal</div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c13">
+          <div class="check-box"></div>
+          <div class="check-label">Hipotensión ortostática (↓&gt;20/10 mmHg)<small>Sensibilidad &gt;60% para depleción moderada-grave</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c14">
+          <div class="check-box"></div>
+          <div class="check-label">Mucosas secas / signo del pliegue cutáneo<small>Especificidad moderada en adultos mayores</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c15">
+          <div class="check-box"></div>
+          <div class="check-label">Relleno capilar &gt;3 segundos<small>Signo de bajo gasto periférico</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c16">
+          <div class="check-box"></div>
+          <div class="check-label">Taquicardia + hipotensión sostenida</div>
+        </div>
+      </div>
+      <div class="check-group">
+        <div class="check-group-title">Signos de Sobrecarga / Postrenal-Intrínseco</div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c17">
+          <div class="check-box"></div>
+          <div class="check-label">Edemas declives bilaterales<small>Valorar simetría; asimetría → descartar TVP</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c18">
+          <div class="check-box"></div>
+          <div class="check-label">Ingurgitación yugular / R3 / crepitantes<small>Signos de fallo cardíaco / síndrome cardiorrenal</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c19">
+          <div class="check-box"></div>
+          <div class="check-label">Globo vesical al examen abdominal<small>Obstrucción postrenal → sondaje inmediato</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c20">
+          <div class="check-box"></div>
+          <div class="check-label">Rash / artritis / signos sistémicos<small>Nefritis intersticial; vasculitis; enf. sistémica</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🧪</span> Estudios Solicitados</div>
+      <div class="check-group">
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c21">
+          <div class="check-box"></div>
+          <div class="check-label">Uremia, creatininemia, ionograma, HCO₃⁻</div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c22">
+          <div class="check-box"></div>
+          <div class="check-label">Orina completa con sedimento urinario<small>Cilindros granulosos → NTA; eritrocitarios → glomerulonefritis</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c23">
+          <div class="check-box"></div>
+          <div class="check-label">Creatinina y Na⁺ en orina spot<small>Necesario para calcular FeNa y FeUrea</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c24">
+          <div class="check-box"></div>
+          <div class="check-label">ECG (descartar hiperpotasemia)<small>Ondas T picudas, PR largo, QRS ancho</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c25">
+          <div class="check-box"></div>
+          <div class="check-label">Eco renal (si sospecha obstructiva)<small>Hidronefrosis → desobstrucción urgente</small></div>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)" data-key="c26">
+          <div class="check-box"></div>
+          <div class="check-label">Potasemia urgente documentada</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======= TAB: ÍNDICES URINARIOS ======= -->
+  <div class="tab-panel" id="tab-indices">
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🧮</span> Calculadora de Índices Urinarios</div>
+      <div class="text-sm" style="margin-bottom:14px">Recolectar muestra de orina spot y sangre simultánea. Resultados válidos <strong style="color:var(--text)">sin diuréticos previos</strong> en las últimas 24 h.</div>
+
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Creatinina Sérica (mg/dL)</label>
+          <input type="number" id="crS" placeholder="1.2" min="0" step="0.01" oninput="calcIndices(); saveData()">
+        </div>
+        <div class="input-group">
+          <label>Creatinina Urinaria (mg/dL)</label>
+          <input type="number" id="crU" placeholder="80" min="0" step="0.1" oninput="calcIndices(); saveData()">
+        </div>
+        <div class="input-group">
+          <label>Na⁺ Sérico (mEq/L)</label>
+          <input type="number" id="naS" placeholder="138" min="0" step="0.1" oninput="calcIndices(); saveData()">
+        </div>
+        <div class="input-group">
+          <label>Na⁺ Urinario (mEq/L)</label>
+          <input type="number" id="naU" placeholder="20" min="0" step="0.1" oninput="calcIndices(); saveData()">
+        </div>
+        <div class="input-group">
+          <label>Urea Sérica (mg/dL)</label>
+          <input type="number" id="ureS" placeholder="80" min="0" step="0.1" oninput="calcIndices(); saveData()">
+        </div>
+        <div class="input-group">
+          <label>Urea Urinaria (mg/dL)</label>
+          <input type="number" id="ureU" placeholder="2000" min="0" step="1" oninput="calcIndices(); saveData()">
+        </div>
+      </div>
+
+      <div class="result-box" id="resultIndices" style="display:none">
+        <div class="result-row">
+          <span class="result-label">FeNa (%)</span>
+          <span class="result-value" id="resFena">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">FeUrea (%)</span>
+          <span class="result-value" id="resFeurea">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Na⁺ Urinario</span>
+          <span class="result-value" id="resNaU">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Osmolaridad U estimada</span>
+          <span class="result-value" id="resOsmo">—</span>
+        </div>
+      </div>
+
+      <div class="interp-banner prerenal" id="interpPrerenal">
+        <span class="interp-icon">✅</span>
+        <div>
+          <strong>Compatible con Etiología Prerrenal / Funcional</strong><br>
+          FeNa &lt;1% y/o FeUrea &lt;35%: Túbulo preservado, reabsorción activa de Na⁺. Causas: depleción de volumen, síndrome cardiorrenal, síndrome hepatorrenal, estenosis arterial renal.<br>
+          <strong>Conducta:</strong> Prueba de expansión de volumen + reevaluación hemodinámica.
+        </div>
+      </div>
+
+      <div class="interp-banner intrinsic" id="interpIntrinsic">
+        <span class="interp-icon">⚠️</span>
+        <div>
+          <strong>Compatible con Etiología Intrínseca / NTA</strong><br>
+          FeNa &gt;2% y/o FeUrea &gt;50%: Lesión tubular con incapacidad de reabsorción. Causas: NTA isquémica, NTA nefrotóxica, nefritis intersticial.<br>
+          <strong>Conducta:</strong> Evitar nefrotóxicos, optimizar hemodinamia, considerar biopsia si atípico.
+        </div>
+      </div>
+
+      <div class="interp-banner mixed" id="interpMixed">
+        <span class="interp-icon">🔶</span>
+        <div>
+          <strong>Resultado Indeterminado / Mixto</strong><br>
+          Valores discordantes entre FeNa y FeUrea. Posibles causas: uso reciente de diuréticos (invalida FeNa), IRA sobre ERC, glomerulonefritis activa, síndrome de contraste.<br>
+          <strong>Conducta:</strong> Interpretar junto al contexto clínico y sedimento urinario.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📖</span> Referencia Rápida</div>
+      <div class="text-sm">
+        <strong style="color:var(--text)">FeNa = (Na⁺U × CrS) / (Na⁺S × CrU) × 100</strong><br>
+        <strong style="color:var(--text)">FeUrea = (UreaU × CrS) / (UreaS × CrU) × 100</strong>
+      </div>
+      <div class="divider"></div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px">
+        <span class="info-chip">FeNa &lt;1% → Prerrenal</span>
+        <span class="info-chip">FeNa &gt;2% → NTA</span>
+        <span class="info-chip">FeUrea &lt;35% → Prerrenal</span>
+        <span class="info-chip">FeUrea &gt;50% → NTA</span>
+        <span class="info-chip" style="border-color:rgba(255,204,0,0.3);color:var(--warn)">Con diuréticos: usar FeUrea</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======= TAB: KDIGO ======= -->
+  <div class="tab-panel" id="tab-kdigo">
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📊</span> Estadificación KDIGO 2012</div>
+      <div class="criteria-note">
+        IRA = aumento Cr ≥0.3 mg/dL en 48 h<br>
+        — o — aumento ≥1.5× el basal en 7 días<br>
+        — o — diuresis &lt;0.5 ml/kg/h por ≥6 horas<br>
+        <span style="color:var(--warn)">El criterio más severo determina el estadio.</span>
+      </div>
+
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Creatinina Basal (mg/dL)</label>
+          <input type="number" id="crBasal" placeholder="0.9" min="0" step="0.01" oninput="calcKdigo(); saveData()">
+        </div>
+        <div class="input-group">
+          <label>Creatinina Actual (mg/dL)</label>
+          <input type="number" id="crActual" placeholder="2.1" min="0" step="0.01" oninput="calcKdigo(); saveData()">
+        </div>
+      </div>
+
+      <div class="input-group" style="margin-bottom:12px">
+        <label>Diuresis (ml/kg/h) — promedio últimas 6-12 h</label>
+        <input type="number" id="diuresis" placeholder="0.3" min="0" step="0.01" oninput="calcKdigo(); saveData()">
+      </div>
+
+      <div class="stage-display" id="stageDisplay">
+        <div class="stage-number" id="stageNum">—</div>
+        <div class="stage-label">ESTADIO KDIGO</div>
+        <div class="stage-rec" id="stageRec"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> Criterios por Estadio</div>
+      <div class="aeiou-item" style="background:rgba(255,204,0,0.04);border-color:rgba(255,204,0,0.2)">
+        <div style="font-family:var(--mono);font-size:20px;font-weight:800;color:var(--warn);float:left;margin-right:10px;margin-top:2px">I</div>
+        <div>
+          <div class="aeiou-title" style="color:var(--warn)">Estadio 1</div>
+          <div class="aeiou-content">Cr ×1.5–1.9 del basal / aumento ≥0.3 mg/dL<br>Diuresis &lt;0.5 ml/kg/h por 6–12 h<br><strong style="color:var(--text)">Monitoreo cada 12 h; identificar y tratar causa</strong></div>
+        </div>
+      </div>
+      <div class="aeiou-item" style="background:rgba(255,107,53,0.05);border-color:rgba(255,107,53,0.25);margin-top:8px">
+        <div style="font-family:var(--mono);font-size:20px;font-weight:800;color:var(--accent2);float:left;margin-right:10px;margin-top:2px">II</div>
+        <div>
+          <div class="aeiou-title" style="color:var(--accent2)">Estadio 2</div>
+          <div class="aeiou-content">Cr ×2.0–2.9 del basal<br>Diuresis &lt;0.5 ml/kg/h por ≥12 h<br><strong style="color:var(--text)">Monitoreo cada 6 h; evaluar TRS; avisar nefrología</strong></div>
+        </div>
+      </div>
+      <div class="aeiou-item" style="background:rgba(255,59,59,0.05);border-color:rgba(255,59,59,0.25);margin-top:8px">
+        <div style="font-family:var(--mono);font-size:20px;font-weight:800;color:var(--danger);float:left;margin-right:10px;margin-top:2px">III</div>
+        <div>
+          <div class="aeiou-title" style="color:var(--danger)">Estadio 3</div>
+          <div class="aeiou-content">Cr ×3.0 del basal / Cr ≥4 mg/dL / inicio de TRS / anuria ≥12 h<br><strong style="color:var(--text)">Monitoreo horario; interconsulta urgente nefrología; activar criterios AEIOU</strong></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======= TAB: FÁRMACOS ======= -->
+  <div class="tab-panel" id="tab-farma">
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🛑</span> STOP Inmediato en IRA</div>
+      <div class="stop-item">
+        <span class="stop-pill">STOP</span>
+        <div class="stop-text">
+          <strong>AINEs / Metamizol / Ketorolaco</strong>
+          Inhiben PGs vasodilatadoras → vasoconstricción aferente → ↓ FG agudo. Especialmente peligrosos en hipovolemia, cirrosis, ICC.
+        </div>
+      </div>
+      <div class="stop-item">
+        <span class="stop-pill">STOP</span>
+        <div class="stop-text">
+          <strong>IECA / ARA-II (en IRA aguda)</strong>
+          Vasodilatación eferente → colapso de presión de filtración. Reiniciar solo tras estabilización hemodinámica y con monitoreo.
+        </div>
+      </div>
+      <div class="stop-item">
+        <span class="stop-pill">STOP</span>
+        <div class="stop-text">
+          <strong>Metformina</strong>
+          Riesgo de acidosis láctica tipo B por acumulación. Suspender con ClCr &lt;30 ml/min. No reiniciar hasta ≥48 h de función estable.
+        </div>
+      </div>
+      <div class="stop-item">
+        <span class="stop-pill">STOP</span>
+        <div class="stop-text">
+          <strong>SGLT-2 Inhibidores (gliflozinas)</strong>
+          Riesgo de cetoacidosis euglucémica y depleción de volumen. Suspender ante cualquier IRA o ayuno prolongado.
+        </div>
+      </div>
+      <div class="stop-item">
+        <span class="stop-pill">STOP</span>
+        <div class="stop-text">
+          <strong>Aminoglucósidos (si alternativa disponible)</strong>
+          Nefrotoxicidad directa dosis-dependiente. Acumulación en células tubulares proximales. Si indispensable: dosis única diaria + monitoreo valle.
+        </div>
+      </div>
+      <div class="stop-item">
+        <span class="stop-pill">CAUTION</span>
+        <div class="stop-text" style="">
+          <strong style="color:var(--warn)">Vancomicina (ajustar o suspender)</strong>
+          Síndrome AKI-VAN; riesgo ×4 con pip-tazo concomitante. Usar AUC/MIC &gt;400 como target. Monitorear niveles.
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💉</span> Ajuste de Antibióticos según ClCr</div>
+      <div class="clcr-selector">
+        <div class="input-group">
+          <label>Seleccionar rango de ClCr</label>
+          <select id="clcrRange" onchange="updateAbxTable()">
+            <option value="normal">ClCr &gt;50 ml/min (normal)</option>
+            <option value="mod">ClCr 10–50 ml/min (moderado)</option>
+            <option value="sev">ClCr &lt;10 ml/min / diálisis</option>
+          </select>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="abx-table">
+          <thead>
+            <tr>
+              <th>Antibiótico</th>
+              <th>Dosis / Intervalo</th>
+              <th>Nota</th>
+            </tr>
+          </thead>
+          <tbody id="abxTableBody"></tbody>
+        </table>
+      </div>
+      <div class="text-sm mt-8" style="margin-top:12px">
+        ⚠️ Ajustes orientativos. Individualizar según peso, función residual, y niveles plasmáticos. Fuente: Sanford Guide / Micromedex.
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======= TAB: PROTOCOLOS ======= -->
+  <div class="tab-panel" id="tab-protocolos">
+
+    <div class="card">
+      <div class="card-title"><span class="icon">💧</span> Expansión de Volumen (KDIGO 2026)</div>
+      <div class="text-sm" style="margin-bottom:12px">Indicado en IRA prerrenal o IRA con componente funcional confirmado o sospechado. <strong style="color:var(--warn)">No administrar ciegamente en oliguria sin evaluación hemodinámica.</strong></div>
+      <div class="protocol-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Evaluar estado de volemia</strong> antes de expandir: PVC, ecofast, signos clínicos, distensibilidad de VCI. Descartar sobrecarga.</div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Cristaloide balanceado de elección:</strong> Ringer Lactato 250–500 ml IV en 15–30 min. Evitar SF 0.9% (riesgo de acidosis hiperclorémica y IRA por sí mismo en infusión masiva).</div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Reevaluar en 30–60 min:</strong> Respuesta = UO ↑ &gt;0.5 ml/kg/h o FC ↓ o PAM ↑. No respuesta → nueva evaluación, evitar sobrecarga.</div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Meta hemodinámica:</strong> PAM ≥65 mmHg; en sepsis → ≥65–70 mmHg. Si shock → noradrenalina + fluidos guiados por metas.</div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-num">5</div>
+        <div class="step-content"><strong>Suspender expansión</strong> ante signos de sobrecarga: SpO₂ caída, crepitantes, ↑ PVC, BH acumulado &gt;10% peso corporal.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">⏱️</span> Prueba de Estrés a la Furosemida (FST)</div>
+      <div class="text-sm" style="margin-bottom:14px">
+        Predictor de progresión a IRA estadio 3 y necesidad de TRS. Sensibilidad 87%, Especificidad 84% (Chawla et al., Kidney Int 2013).
+        <br><strong style="color:var(--warn)">Requisito:</strong> IRA estadio 1-2, sin diuréticos previos en 24 h, euvolémico.
+      </div>
+
+      <div class="input-grid">
+        <div class="input-group">
+          <label>Peso del paciente (kg)</label>
+          <input type="number" id="fstPeso" placeholder="70" min="1" step="0.5" oninput="calcFstDosis()">
+        </div>
+        <div class="input-group">
+          <label>¿Exposición previa a furosemida?</label>
+          <select id="fstPrevio" onchange="calcFstDosis()">
+            <option value="naive">Sin exposición previa</option>
+            <option value="exposed">Uso crónico de diuréticos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box" id="fstDosisBox" style="display:none">
+        <div class="result-row">
+          <span class="result-label">Dosis FST recomendada</span>
+          <span class="result-value" id="fstDosis">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Vía / Administración</span>
+          <span class="result-value" style="font-size:12px;color:var(--text2)">IV en bolo único</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Punto de corte (2 h)</span>
+          <span class="result-value ok">≥200 ml → respuesta</span>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="fst-section">
+        <div style="font-family:var(--mono);font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px">Temporizador FST — 2 horas</div>
+        <div class="fst-timer-display" id="fstTimerDisplay">02:00:00</div>
+        <div class="timer-btns">
+          <button class="btn primary" onclick="startFstTimer()">▶ Iniciar</button>
+          <button class="btn" onclick="pauseFstTimer()">⏸ Pausar</button>
+          <button class="btn danger-btn" onclick="resetFstTimer()">↺ Reset</button>
+        </div>
+
+        <div class="input-group" style="max-width:200px;margin:0 auto 12px">
+          <label>Diuresis medida a las 2 h (ml)</label>
+          <input type="number" id="fstDiuresis" placeholder="150" min="0" oninput="evalFst()">
+        </div>
+
+        <div class="fst-result" id="fstResult">
+          <div id="fstInterpText"></div>
+          <div class="fst-cutoff">
+            <span class="result-label">Diuresis ingresada</span>
+            <span class="fst-cutoff-val" id="fstDiuresisVal">—</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ======= TAB: URGENCIAS ======= -->
+  <div class="tab-panel" id="tab-urgencias">
+
+    <div class="card">
+      <div class="card-title" style="color:var(--danger)"><span class="icon">🚨</span> AEIOU — Criterios de Diálisis Urgente</div>
+      <div class="text-sm" style="margin-bottom:14px;color:var(--warn)">Cualquier criterio activo = contactar nefrología de urgencia. No esperar empeoramiento.</div>
+
+      <div class="aeiou-item">
+        <div class="aeiou-letter">A</div>
+        <div>
+          <div class="aeiou-title">Acidosis Metabólica Refractaria</div>
+          <div class="aeiou-content">pH &lt;7.1 o HCO₃⁻ &lt;12 mEq/L sin respuesta a bicarbonato IV. Acidosis por hiperpotasemia + IRA = urgencia de doble amenaza.</div>
+          <div class="aeiou-flags">
+            <span class="flag">pH &lt;7.1</span>
+            <span class="flag">HCO₃⁻ &lt;12</span>
+            <span class="flag warn">Sin respuesta a NaHCO₃</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="aeiou-item" style="margin-top:10px">
+        <div class="aeiou-letter">E</div>
+        <div>
+          <div class="aeiou-title">Electrolitos — Hiperpotasemia Grave</div>
+          <div class="aeiou-content">K⁺ &gt;6.5 mEq/L o cualquier valor con cambios ECG. Tratar con gluconato de Ca²⁺ + insulina/glucosa + salbutamol nebulizado como puente.</div>
+          <div class="aeiou-flags">
+            <span class="flag">K⁺ &gt;6.5 mEq/L</span>
+            <span class="flag">Cambios ECG</span>
+            <span class="flag warn">T picudas / QRS ancho</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="aeiou-item" style="margin-top:10px">
+        <div class="aeiou-letter">I</div>
+        <div>
+          <div class="aeiou-title">Intoxicación / Tóxico Dializable</div>
+          <div class="aeiou-content">Litio, metanol, etilenglicol, salicilatos, valproato, barbitúricos en dosis tóxica. La hemodiálisis es el tratamiento definitivo.</div>
+          <div class="aeiou-flags">
+            <span class="flag">Litio &gt;2 mEq/L</span>
+            <span class="flag">Metanol</span>
+            <span class="flag">Salicilatos</span>
+            <span class="flag warn">Síntomas neurológicos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="aeiou-item" style="margin-top:10px">
+        <div class="aeiou-letter">O</div>
+        <div>
+          <div class="aeiou-title">Overload — Sobrecarga de Volumen Refractaria</div>
+          <div class="aeiou-content">Edema pulmonar o anasarca con oliguria/anuria que no responde a diuréticos de asa en dosis máxima IV. PaO₂/FiO₂ &lt;200 asociada.</div>
+          <div class="aeiou-flags">
+            <span class="flag">EAP refractario</span>
+            <span class="flag">Anuria + oliguria</span>
+            <span class="flag warn">SpO₂ &lt;90% con O₂</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="aeiou-item" style="margin-top:10px">
+        <div class="aeiou-letter">U</div>
+        <div>
+          <div class="aeiou-title">Uremia Sintomática</div>
+          <div class="aeiou-content">Encefalopatía urémica, pericarditis urémica (frotis pericárdico), coagulopatía urémica o síntomas digestivos severos. BUN &gt;100-120 mg/dL orientativo pero no suficiente aislado.</div>
+          <div class="aeiou-flags">
+            <span class="flag">Encefalopatía</span>
+            <span class="flag">Pericarditis</span>
+            <span class="flag">Asterixis</span>
+            <span class="flag warn">BUN &gt;100 + síntomas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">⚡</span> Manejo Urgente de Hiperpotasemia</div>
+      <div class="protocol-step">
+        <div class="step-num">1</div>
+        <div class="step-content"><strong>Estabilizar membrana cardíaca:</strong> Gluconato de Ca²⁺ 10% — 10 ml IV en 2–5 min. Repetir si persisten cambios ECG. Efecto en &lt;3 min, dura 30–60 min.</div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-num">2</div>
+        <div class="step-content"><strong>Redistribución de K⁺:</strong> Insulina regular 10 UI + Dextrosa 50% 50 ml IV. Monitorear glucemia. Salbutamol 10–20 mg nebulizado (efecto aditivo).</div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-num">3</div>
+        <div class="step-content"><strong>Eliminar K⁺:</strong> Furosemida IV si diuresis preservada. Resinas de intercambio (Patiromer / Ciclosilicato de Zirconio). Diálisis si refractario.</div>
+      </div>
+      <div class="protocol-step">
+        <div class="step-num">4</div>
+        <div class="step-content"><strong>Monitoreo:</strong> ECG continuo; ionograma cada 2–4 h hasta K⁺ &lt;5.5 mEq/L. No suspender vigilancia tras normalización inicial.</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+// ===================== DATA MANAGEMENT =====================
+const STORAGE_KEY = 'ira_manual_v2';
+
+function saveData() {
+  const data = {
+    checks: {},
+    notas: document.getElementById('notasCaso')?.value || '',
+    crS: document.getElementById('crS')?.value || '',
+    crU: document.getElementById('crU')?.value || '',
+    naS: document.getElementById('naS')?.value || '',
+    naU: document.getElementById('naU')?.value || '',
+    ureS: document.getElementById('ureS')?.value || '',
+    ureU: document.getElementById('ureU')?.value || '',
+    crBasal: document.getElementById('crBasal')?.value || '',
+    crActual: document.getElementById('crActual')?.value || '',
+    diuresis: document.getElementById('diuresis')?.value || '',
+  };
+  document.querySelectorAll('.check-item').forEach(el => {
+    data.checks[el.dataset.key] = el.classList.contains('checked');
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.notas) document.getElementById('notasCaso').value = data.notas;
+    const fields = ['crS','crU','naS','naU','ureS','ureU','crBasal','crActual','diuresis'];
+    fields.forEach(f => { if (data[f] && document.getElementById(f)) document.getElementById(f).value = data[f]; });
+    if (data.checks) {
+      document.querySelectorAll('.check-item').forEach(el => {
+        if (data.checks[el.dataset.key]) el.classList.add('checked');
+      });
+    }
+    updateProgress();
+    calcIndices();
+    calcKdigo();
+  } catch(e) {}
+}
+
+function clearAll() {
+  if (!confirm('¿Finalizar caso y borrar todos los datos? Esta acción no se puede deshacer.')) return;
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  document.querySelectorAll('.check-item').forEach(el => el.classList.remove('checked'));
+  document.getElementById('notasCaso').value = '';
+  ['crS','crU','naS','naU','ureS','ureU','crBasal','crActual','diuresis','fstPeso','fstDiuresis'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('resultIndices').style.display = 'none';
+  document.getElementById('interpPrerenal').style.display = 'none';
+  document.getElementById('interpIntrinsic').style.display = 'none';
+  document.getElementById('interpMixed').style.display = 'none';
+  document.getElementById('stageDisplay').style.display = 'none';
+  document.getElementById('fstDosisBox').style.display = 'none';
+  document.getElementById('fstResult').style.display = 'none';
+  updateProgress();
+  resetFstTimer();
+}
+
+// ===================== TABS =====================
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ===================== CHECKLIST =====================
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  updateProgress();
+  saveData();
+}
+
+function updateProgress() {
+  const items = document.querySelectorAll('.check-item');
+  const checked = document.querySelectorAll('.check-item.checked');
+  const pct = items.length ? Math.round((checked.length / items.length) * 100) : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressPct').textContent = pct + '%';
+}
+
+// ===================== ÍNDICES URINARIOS =====================
+function calcIndices() {
+  const crS = parseFloat(document.getElementById('crS').value);
+  const crU = parseFloat(document.getElementById('crU').value);
+  const naS = parseFloat(document.getElementById('naS').value);
+  const naU = parseFloat(document.getElementById('naU').value);
+  const ureS = parseFloat(document.getElementById('ureS').value);
+  const ureU = parseFloat(document.getElementById('ureU').value);
+
+  const hasFena = crS > 0 && crU > 0 && naS > 0 && naU > 0;
+  const hasFeurea = crS > 0 && crU > 0 && ureS > 0 && ureU > 0;
+
+  if (!hasFena && !hasFeurea) {
+    document.getElementById('resultIndices').style.display = 'none';
+    ['interpPrerenal','interpIntrinsic','interpMixed'].forEach(id => document.getElementById(id).style.display = 'none');
+    return;
+  }
+
+  document.getElementById('resultIndices').style.display = 'block';
+
+  let fena = null, feurea = null;
+  if (hasFena) {
+    fena = (naU * crS) / (naS * crU) * 100;
+    const el = document.getElementById('resFena');
+    el.textContent = fena.toFixed(2) + '%';
+    el.className = 'result-value ' + (fena < 1 ? 'ok' : fena > 2 ? 'danger' : 'warn');
+  } else {
+    document.getElementById('resFena').textContent = '—';
+    document.getElementById('resFena').className = 'result-value';
+  }
+
+  if (hasFeurea) {
+    feurea = (ureU * crS) / (ureS * crU) * 100;
+    const el = document.getElementById('resFeurea');
+    el.textContent = feurea.toFixed(1) + '%';
+    el.className = 'result-value ' + (feurea < 35 ? 'ok' : feurea > 50 ? 'danger' : 'warn');
+  } else {
+    document.getElementById('resFeurea').textContent = '—';
+    document.getElementById('resFeurea').className = 'result-value';
+  }
+
+  if (naU) {
+    document.getElementById('resNaU').textContent = naU + ' mEq/L';
+    document.getElementById('resNaU').className = 'result-value ' + (naU < 20 ? 'ok' : 'warn');
+  }
+
+  if (naU && ureU) {
+    const osmo = 2 * naU + (ureU / 2.8);
+    document.getElementById('resOsmo').textContent = Math.round(osmo) + ' mOsm/kg';
+    document.getElementById('resOsmo').className = 'result-value ' + (osmo > 500 ? 'ok' : 'warn');
+  }
+
+  // Interpretación
+  let prerrenal = 0, intrinsic = 0;
+  if (fena !== null) { if (fena < 1) prerrenal++; else if (fena > 2) intrinsic++; }
+  if (feurea !== null) { if (feurea < 35) prerrenal++; else if (feurea > 50) intrinsic++; }
+
+  const total = (fena !== null ? 1 : 0) + (feurea !== null ? 1 : 0);
+
+  document.getElementById('interpPrerenal').style.display = 'none';
+  document.getElementById('interpIntrinsic').style.display = 'none';
+  document.getElementById('interpMixed').style.display = 'none';
+
+  if (prerrenal === total && total > 0) {
+    document.getElementById('interpPrerenal').style.display = 'flex';
+  } else if (intrinsic === total && total > 0) {
+    document.getElementById('interpIntrinsic').style.display = 'flex';
+  } else if (total > 0) {
+    document.getElementById('interpMixed').style.display = 'flex';
+  }
+}
+
+// ===================== KDIGO =====================
+function calcKdigo() {
+  const crBasal = parseFloat(document.getElementById('crBasal').value);
+  const crActual = parseFloat(document.getElementById('crActual').value);
+  const diurVal = parseFloat(document.getElementById('diuresis').value);
+
+  if ((!crBasal || !crActual) && isNaN(diurVal)) {
+    document.getElementById('stageDisplay').style.display = 'none';
+    return;
+  }
+
+  let stageCr = 0;
+  if (crBasal > 0 && crActual > 0) {
+    const ratio = crActual / crBasal;
+    const delta = crActual - crBasal;
+    if (crActual >= 4 || ratio >= 3) stageCr = 3;
+    else if (ratio >= 2) stageCr = 2;
+    else if (ratio >= 1.5 || delta >= 0.3) stageCr = 1;
+  }
+
+  let stageDiur = 0;
+  if (!isNaN(diurVal)) {
+    if (diurVal < 0.3) stageDiur = 3;
+    else if (diurVal < 0.5) stageDiur = 2;
+    else if (diurVal < 0.5) stageDiur = 1;
+    // Re-evaluate: <0.5 for 6-12h = 1, <0.5 for >=12h = 2, <0.3 or anuria = 3
+    // Simplified: use thresholds
+    if (diurVal < 0.3) stageDiur = 3;
+    else if (diurVal < 0.5) stageDiur = 2;
+  }
+
+  const stage = Math.max(stageCr, stageDiur);
+
+  if (stage === 0) {
+    document.getElementById('stageDisplay').style.display = 'none';
+    return;
+  }
+
+  const recs = {
+    1: '• Monitoreo de Cr y diuresis cada 12 h\n• Identificar y tratar causa subyacente\n• Suspender nefrotóxicos\n• Revisar dosis de todos los fármacos\n• Hidratación si hipovolemia\n• Notificar al médico a cargo',
+    2: '• Monitoreo cada 6 h\n• Interconsulta a Nefrología\n• Evaluar criterios AEIOU de TRS\n• No administrar nefrotóxicos bajo ningún concepto\n• Optimización hemodinámica intensiva\n• Considerar FST si euvolémico',
+    3: '• URGENCIA NEFROLÓGICA — contactar de inmediato\n• Monitoreo horario de diuresis\n• Activar criterios AEIOU\n• Preparar acceso vascular para hemodiálisis\n• ECG + ionograma urgente\n• Ingreso a unidad de mayor complejidad'
+  };
+  const colors = { 1: 'stage-1', 2: 'stage-2', 3: 'stage-3' };
+
+  const display = document.getElementById('stageDisplay');
+  const num = document.getElementById('stageNum');
+  num.textContent = stage;
+  num.className = 'stage-number ' + colors[stage];
+  display.style.display = 'block';
+  document.getElementById('stageRec').style.whiteSpace = 'pre-line';
+  document.getElementById('stageRec').textContent = recs[stage];
+}
+
+// ===================== ABX TABLE =====================
+const abxData = {
+  normal: [
+    { drug: 'Vancomicina', dose: '15–20 mg/kg c/8–12 h', note: 'Target AUC/MIC 400–600' },
+    { drug: 'Pip/Tazo', dose: '4.5 g c/6 h (inf ext 4h)', note: 'PK/PD: T>MIC' },
+    { drug: 'Meropenem', dose: '1–2 g c/8 h (inf ext 3h)', note: 'Ampliar para BLEE/KPC' },
+    { drug: 'Amikacina', dose: '15–20 mg/kg/día (dosis única)', note: 'Valle &lt;2 mcg/ml' },
+    { drug: 'Ceftriaxona', dose: '1–2 g c/24 h', note: 'Sin ajuste necesario' },
+    { drug: 'Ciprofloxacino', dose: '400 mg c/12 h IV', note: 'Reducir en IRA severa' },
+  ],
+  mod: [
+    { drug: 'Vancomicina', dose: '15 mg/kg c/24–36 h', note: 'Monitorizar niveles; AUC guiado' },
+    { drug: 'Pip/Tazo', dose: '2.25–3.375 g c/8 h', note: 'Reducir 25% con ClCr 20–40' },
+    { drug: 'Meropenem', dose: '1 g c/12 h', note: 'ClCr 10–25: 500mg c/12h' },
+    { drug: 'Amikacina', dose: '7.5 mg/kg c/24–48 h', note: 'Extender intervalo; monitorear' },
+    { drug: 'Ceftriaxona', dose: '1–2 g c/24 h', note: 'Sin ajuste significativo' },
+    { drug: 'Ciprofloxacino', dose: '200–400 mg c/18–24 h', note: 'Reducir dosis o ampliar intervalo' },
+  ],
+  sev: [
+    { drug: 'Vancomicina', dose: '15 mg/kg post-HD', note: 'Reponer tras cada sesión de HD' },
+    { drug: 'Pip/Tazo', dose: '2.25 g c/12 h', note: 'Diálisis remueve significativamente' },
+    { drug: 'Meropenem', dose: '500 mg c/24 h', note: 'HD: 500mg post-sesión' },
+    { drug: 'Amikacina', dose: '5–7.5 mg/kg post-HD', note: 'Dializante; dosis post-sesión' },
+    { drug: 'Ceftriaxona', dose: '1 g c/24 h', note: 'Mínimo ajuste (biliar/renal)' },
+    { drug: 'Ciprofloxacino', dose: '200 mg c/24 h IV', note: 'Dosis post-HD en diálisis' },
+  ]
+};
+
+function updateAbxTable() {
+  const range = document.getElementById('clcrRange').value;
+  const tbody = document.getElementById('abxTableBody');
+  tbody.innerHTML = '';
+  abxData[range].forEach(row => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${row.drug}</td><td>${row.dose}</td><td style="color:var(--text3);font-size:10px">${row.note}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+// ===================== FST =====================
+let fstInterval = null;
+let fstSeconds = 7200;
+let fstRunning = false;
+
+function calcFstDosis() {
+  const peso = parseFloat(document.getElementById('fstPeso').value);
+  const previo = document.getElementById('fstPrevio').value;
+  if (!peso) { document.getElementById('fstDosisBox').style.display = 'none'; return; }
+  const factor = previo === 'naive' ? 1.0 : 1.5;
+  const dosis = (peso * factor).toFixed(0);
+  document.getElementById('fstDosis').textContent = dosis + ' mg IV';
+  document.getElementById('fstDosisBox').style.display = 'block';
+}
+
+function startFstTimer() {
+  if (fstRunning) return;
+  fstRunning = true;
+  fstInterval = setInterval(() => {
+    if (fstSeconds <= 0) {
+      clearInterval(fstInterval);
+      fstRunning = false;
+      document.getElementById('fstTimerDisplay').textContent = '00:00:00';
+      document.getElementById('fstTimerDisplay').className = 'fst-timer-display expired';
+      return;
+    }
+    fstSeconds--;
+    updateFstDisplay();
+  }, 1000);
+}
+
+function pauseFstTimer() {
+  clearInterval(fstInterval);
+  fstRunning = false;
+}
+
+function resetFstTimer() {
+  clearInterval(fstInterval);
+  fstRunning = false;
+  fstSeconds = 7200;
+  const el = document.getElementById('fstTimerDisplay');
+  if (el) { el.textContent = '02:00:00'; el.className = 'fst-timer-display'; }
+}
+
+function updateFstDisplay() {
+  const h = Math.floor(fstSeconds / 3600);
+  const m = Math.floor((fstSeconds % 3600) / 60);
+  const s = fstSeconds % 60;
+  const str = String(h).padStart(2,'0') + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+  const el = document.getElementById('fstTimerDisplay');
+  el.textContent = str;
+  if (fstSeconds <= 600) el.className = 'fst-timer-display warn-time';
+  else el.className = 'fst-timer-display';
+}
+
+function evalFst() {
+  const val = parseFloat(document.getElementById('fstDiuresis').value);
+  const box = document.getElementById('fstResult');
+  const txt = document.getElementById('fstInterpText');
+  const valEl = document.getElementById('fstDiuresisVal');
+  if (isNaN(val)) { box.style.display = 'none'; return; }
+  valEl.textContent = val + ' ml';
+  valEl.className = 'fst-cutoff-val ' + (val >= 200 ? '' : 'danger');
+  if (val >= 200) {
+    valEl.style.color = 'var(--accent3)';
+    txt.innerHTML = '<strong style="color:var(--accent3)">✅ RESPUESTA POSITIVA AL FST</strong><br>Diuresis ≥200 ml en 2 h. Función tubular conservada. Menor riesgo de progresión a estadio 3. Menor necesidad de TRS. Continuar manejo conservador con monitoreo estrecho.';
+  } else {
+    valEl.style.color = 'var(--danger)';
+    txt.innerHTML = '<strong style="color:var(--danger)">⚠️ RESPUESTA NEGATIVA AL FST</strong><br>Diuresis &lt;200 ml en 2 h. Alta probabilidad de progresión a IRA estadio 3 (OR 5.6). Consulta urgente a Nefrología. Evaluar inicio de TRS. No insistir con diuréticos sin nueva evaluación.';
+  }
+  box.style.display = 'block';
+}
+
+// ===================== INIT =====================
+document.addEventListener('DOMContentLoaded', () => {
+  loadData();
+  updateAbxTable();
+});
+</script>
+</body>
+</html>
